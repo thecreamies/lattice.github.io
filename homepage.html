@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O'Level Archive | Study Notes & Resources</title>
+
+  <!-- Google Fonts: Montserrat Bold (700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       THEME VARIABLES & GLOBAL RESET
+       Fixed deep navy background (#001f3f); only --accent-color changes.
+       All text across the entire page uses Montserrat Bold (700).
+    ===================================================================== */
+    :root {
+      --bg-navy: #001f3f;
+      --bg-navy-elevated: rgba(0, 31, 63, 0.92);
+      --accent-color: #FFD700;
+      --accent-glow: rgba(255, 215, 0, 0.25);
+      --accent-soft: rgba(255, 215, 0, 0.08);
+      --accent-border-soft: rgba(255, 215, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 700 !important;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-navy);
+      color: var(--accent-color);
+    }
+
+    body {
+      background-color: var(--bg-navy);
+      color: var(--accent-color);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    /* Subtle geometric blueprint grid background using the active accent color */
+    .bg-geometric-grid {
+      background-image:
+        linear-gradient(to right, var(--accent-soft) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--accent-soft) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Utility classes bound strictly to --accent-color */
+    .accent-text {
+      color: var(--accent-color);
+    }
+
+    .accent-border {
+      border-color: var(--accent-color);
+    }
+
+    .accent-border-soft {
+      border-color: var(--accent-border-soft);
+    }
+
+    .accent-bg-soft {
+      background-color: var(--accent-soft);
+    }
+
+    /* Glowing interactive cards */
+    .subject-card {
+      background-color: rgba(0, 31, 63, 0.78);
+      border: 2px solid var(--accent-border-soft);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subject-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 24px var(--accent-glow), inset 0 0 12px var(--accent-soft);
+    }
+
+    .subject-card:hover::before {
+      opacity: 1;
+    }
+
+    .subject-card .card-icon-wrap {
+      border: 2px solid var(--accent-border-soft);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .subject-card:hover .card-icon-wrap {
+      border-color: var(--accent-color);
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    /* Buttons */
+    .btn-accent-outline {
+      border: 2px solid var(--accent-color);
+      color: var(--accent-color);
+      background-color: rgba(0, 31, 63, 0.85);
+      transition: all 0.22s ease;
+    }
+
+    .btn-accent-outline:hover {
+      background-color: var(--accent-color);
+      color: var(--bg-navy);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    /* Theme Dropdown Scrollbar */
+    .theme-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .theme-scroll::-webkit-scrollbar-track {
+      background: rgba(0, 31, 63, 0.9);
+      border-radius: 9999px;
+    }
+    .theme-scroll::-webkit-scrollbar-thumb {
+      background: var(--accent-color);
+      border-radius: 9999px;
+    }
+
+    /* Floating animation for hero geometric badge */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Active swatch ring */
+    .swatch-active {
+      border-color: var(--accent-color) !important;
+      box-shadow: 0 0 12px var(--accent-glow);
+      background-color: var(--accent-soft);
+    }
+
+    /* Dropdown open animation */
+    .dropdown-panel {
+      transform-origin: top right;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+    .dropdown-closed {
+      opacity: 0;
+      transform: scale(0.95) translateY(-6px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .dropdown-open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-geometric-grid selection:bg-yellow-400 selection:text-[#001f3f]">
+
+  <!-- Decorative Corner Geometric Lines -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <svg class="absolute -top-24 -left-24 w-72 h-72 opacity-15" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+      <polygon points="100,10 190,60 190,140 100,190 10,140 10,60" />
+      <polygon points="100,35 165,72 165,128 100,165 35,128 35,72" />
+      <line x1="100" y1="10" x2="100" y2="190" />
+    </svg>
+    <svg class="absolute -bottom-24 -right-24 w-80 h-80 opacity-15" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="25" y="25" width="150" height="150" rx="24" transform="rotate(15 100 100)" />
+      <rect x="50" y="50" width="100" height="100" rx="16" transform="rotate(45 100 100)" />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       NAVIGATION HEADER (WITH THEME SWITCHER ON TOP RIGHT)
+  ===================================================================== -->
+  <header class="sticky top-0 z-50 border-b-2 accent-border-soft backdrop-blur-md" style="background-color: var(--bg-navy-elevated);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-xl border-2 accent-border flex items-center justify-center transition-transform duration-300 group-hover:rotate-6">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg tracking-wider uppercase">O'LEVEL</span>
+          <span class="block text-[10px] sm:text-xs tracking-[0.22em] opacity-80 uppercase">ARCHIVE</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.16em] uppercase">
+        <a href="#subjects" class="opacity-85 hover:opacity-100 transition-opacity py-2 border-b-2 border-transparent hover:border-current">Subjects</a>
+        <a href="#overview" class="opacity-85 hover:opacity-100 transition-opacity py-2 border-b-2 border-transparent hover:border-current">About</a>
+        <a href="#directory" class="opacity-85 hover:opacity-100 transition-opacity py-2 border-b-2 border-transparent hover:border-current">Index</a>
+      </nav>
+
+      <!-- Theme Switcher Button & Dropdown (Top Right) -->
+      <div class="relative" id="themeSwitcherContainer">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="btn-accent-outline rounded-xl px-3 sm:px-4 py-2.5 flex items-center gap-2.5 text-xs tracking-wider uppercase cursor-pointer"
+        >
+          <span
+            id="currentColorDot"
+            class="w-3.5 h-3.5 rounded-full border-2 border-current shrink-0"
+            style="background-color: var(--accent-color);"
+          ></span>
+          <span class="hidden sm:inline" id="currentThemeName">Yellow</span>
+          <svg class="w-4 h-4 transition-transform duration-200" id="themeChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <!-- Dropdown Panel -->
+        <div
+          id="themeDropdown"
+          class="dropdown-panel dropdown-closed absolute right-0 mt-3 w-72 sm:w-80 rounded-2xl border-2 accent-border p-4 shadow-2xl z-50"
+          style="background-color: #001f3f; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 24px var(--accent-glow);"
+        >
+          <div class="flex items-center justify-between mb-3 pb-2.5 border-b accent-border-soft">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+              <span class="text-xs tracking-[0.14em] uppercase">Accent Color (26)</span>
+            </div>
+            <button
+              id="resetThemeBtn"
+              type="button"
+              class="text-[10px] tracking-widest uppercase opacity-75 hover:opacity-100 underline underline-offset-4 cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+
+          <!-- 26 Color Swatches Grid -->
+          <div
+            id="themeSwatchesGrid"
+            class="grid grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1 theme-scroll"
+          >
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+  ===================================================================== -->
+  <main id="top" class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border-2 accent-border-soft accent-bg-soft text-[11px] tracking-[0.2em] uppercase mb-6">
+            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-color);"></span>
+            <span>Cambridge O'Level Vault</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.08] mb-6">
+            Structured Notes.<br />
+            Built For Clarity.
+          </h1>
+
+          <p class="text-sm sm:text-base leading-relaxed opacity-85 max-w-2xl mx-auto lg:mx-0 mb-8">
+            A dedicated, distraction-free archive for O'Level subject resources. Navigate by subject below as new modules are added.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a
+              href="#subjects"
+              class="btn-accent-outline w-full sm:w-auto px-7 py-3.5 rounded-xl text-xs sm:text-sm tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2.5"
+            >
+              <span>Browse Subjects</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a
+              href="#overview"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-xl border-2 accent-border-soft hover:border-current text-xs sm:text-sm tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2.5 transition-colors"
+            >
+              <span>Archive Guide</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Geometric Hero Illustration -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm aspect-square flex items-center justify-center">
+            <!-- Outer Dashed Ring -->
+            <div class="absolute inset-4 rounded-3xl border-2 border-dashed accent-border-soft animate-float"></div>
+            <!-- Inner Card Frame -->
+            <div class="relative w-4/5 h-4/5 rounded-3xl border-2 accent-border p-6 sm:p-8 flex flex-col justify-between" style="background-color: rgba(0, 31, 63, 0.9); box-shadow: 0 0 40px var(--accent-glow);">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] tracking-[0.22em] uppercase opacity-75">Index // 01</span>
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+
+              <!-- Central Geometric Emblem -->
+              <div class="flex items-center justify-center my-2">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+                  <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" />
+                  <polygon points="60,26 90,43 90,77 60,94 30,77 30,43" opacity="0.7" />
+                  <circle cx="60" cy="60" r="10" />
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between border-t-2 accent-border-soft pt-3 text-[11px] tracking-[0.16em] uppercase">
+                <span>8 Subjects</span>
+                <span class="opacity-80">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STATS / QUICK HIGHLIGHTS BAR -->
+    <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <div class="rounded-2xl border-2 accent-border-soft p-6 accent-bg-soft">
+          <div class="text-2xl sm:text-3xl mb-1 tracking-tight">08</div>
+          <div class="text-xs tracking-[0.18em] uppercase opacity-80">Subject Directories</div>
+        </div>
+        <div class="rounded-2xl border-2 accent-border-soft p-6 accent-bg-soft">
+          <div class="text-2xl sm:text-3xl mb-1 tracking-tight">26</div>
+          <div class="text-xs tracking-[0.18em] uppercase opacity-80">Custom Accent Themes</div>
+        </div>
+        <div class="rounded-2xl border-2 accent-border-soft p-6 accent-bg-soft">
+          <div class="text-2xl sm:text-3xl mb-1 tracking-tight">100%</div>
+          <div class="text-xs tracking-[0.18em] uppercase opacity-80">Static & Fast Delivery</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS DIRECTORY GRID -->
+    <section id="subjects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b-2 accent-border-soft pb-6">
+        <div>
+          <span class="block text-[11px] tracking-[0.22em] uppercase opacity-75 mb-2">Directory // Archive</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight">O'Level Subjects</h2>
+        </div>
+
+        <!-- Clean Filter Input (Optional Search for User Friendliness) -->
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-75 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="subjectSearch"
+            type="text"
+            placeholder="FILTER SUBJECTS..."
+            aria-label="Filter O'Level subjects"
+            class="w-full rounded-xl border-2 accent-border-soft focus:border-current focus:outline-none pl-10 pr-4 py-2.5 text-xs tracking-wider uppercase placeholder:opacity-50 placeholder:text-current transition-colors"
+            style="background-color: rgba(0, 31, 63, 0.85); color: var(--accent-color);"
+          />
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Rendered cleanly by JS -->
+      </div>
+
+      <!-- Empty search state -->
+      <div id="noResultsMsg" class="hidden text-center py-12 rounded-2xl border-2 border-dashed accent-border-soft mt-6">
+        <p class="text-sm tracking-[0.16em] uppercase opacity-80">No matching subject directories found.</p>
+      </div>
+    </section>
+
+    <!-- CLEAN DIRECTORY INDEX STRIP -->
+    <section id="directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="rounded-3xl border-2 accent-border p-8 sm:p-10 text-center relative overflow-hidden" style="background-color: rgba(0, 31, 63, 0.85); box-shadow: 0 0 32px var(--accent-glow);">
+
+        <h3 class="text-xl sm:text-2xl uppercase tracking-tight mb-3">Clean Archive Architecture</h3>
+        <p class="text-xs sm:text-sm leading-relaxed opacity-85 max-w-xl mx-auto">
+          Each subject card serves as a dedicated placeholder directory. Resources are organized externally and synced directly with the repository as they become available.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ===================================================================== -->
+  <footer class="border-t-2 accent-border-soft py-8 px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.18em] uppercase opacity-80">
+      <span>2026 O'Level Vault</span>
+      
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL FOR SUBJECT PLACEHOLDER DETAILS (No Admin/Upload Options)
+  ===================================================================== -->
+  <div
+    id="subjectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-sm"
+    style="background-color: rgba(0, 18, 36, 0.78);"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div
+      class="w-full max-w-md rounded-2xl border-2 accent-border p-6 sm:p-8 relative"
+      style="background-color: #001f3f; box-shadow: 0 0 40px var(--accent-glow);"
+    >
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-lg border-2 accent-border-soft hover:border-current flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="modalIconWrap" class="w-14 h-14 rounded-2xl border-2 accent-border flex items-center justify-center mb-5"></div>
+      <div id="modalCode" class="text-[11px] tracking-[0.22em] uppercase opacity-75 mb-1"></div>
+      <h3 id="modalTitle" class="text-2xl uppercase tracking-tight mb-3"></h3>
+      <p id="modalDesc" class="text-xs sm:text-sm leading-relaxed opacity-85 mb-6"></p>
+
+      <div class="rounded-xl border-2 border-dashed accent-border-soft p-4 text-center mb-6 accent-bg-soft">
+        <span class="block text-[11px] tracking-[0.2em] uppercase">Status: Coming Soon</span>
+      </div>
+
+      <button
+        id="modalConfirmBtn"
+        type="button"
+        class="btn-accent-outline w-full py-3 rounded-xl text-xs tracking-[0.18em] uppercase cursor-pointer"
+      >
+        Back to Directory
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: THEME SWITCHER (26 COLORS) & SUBJECT CARDS
+  ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. All 26 Vibrant Accent Color Options (Background remains fixed at #001f3f)
+      const THEME_COLORS = [
+        { name: 'Yellow', hex: '#FFD700' },
+        { name: 'Electric Cyan', hex: '#00FFFF' },
+        { name: 'Neon Pink', hex: '#FF1493' },
+        { name: 'Lime Green', hex: '#32CD32' },
+        { name: 'Bright Orange', hex: '#FF6600' },
+        { name: 'Coral', hex: '#FF7F50' },
+        { name: 'Magenta', hex: '#FF00FF' },
+        { name: 'Turquoise', hex: '#40E0D0' },
+        { name: 'Lavender', hex: '#E6E6FA' },
+        { name: 'Gold', hex: '#FFBF00' },
+        { name: 'Spring Green', hex: '#00FF7F' },
+        { name: 'Hot Red', hex: '#FF2400' },
+        { name: 'Sky Blue', hex: '#87CEEB' },
+        { name: 'Mint', hex: '#98FF98' },
+        { name: 'Peach', hex: '#FFCBA4' },
+        { name: 'Chartreuse', hex: '#7FFF00' },
+        { name: 'Fuchsia', hex: '#FF00AA' },
+        { name: 'Aqua', hex: '#00E5FF' },
+        { name: 'Amber', hex: '#FFA000' },
+        { name: 'Violet', hex: '#EE82EE' },
+        { name: 'Periwinkle', hex: '#CCCCFF' },
+        { name: 'Salmon', hex: '#FA8072' },
+        { name: 'Chartreuse Yellow', hex: '#DFFF00' },
+        { name: 'Neon Purple', hex: '#BF40BF' },
+        { name: 'Rose', hex: '#FF007F' },
+        { name: 'Emerald', hex: '#50C878' }
+      ];
+
+      // 2. O'Level Subject Placeholder Directories (No dummy notes, past papers, or marking schemes)
+      const SUBJECTS = [
+        {
+          id: 'mathematics',
+          code: '4024',
+          name: 'Mathematics',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Mathematics resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>`
+        },
+        {
+          id: 'physics',
+          code: '5054',
+          name: 'Physics',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Physics resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"></circle><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"></ellipse></svg>`
+        },
+        {
+          id: 'chemistry',
+          code: '5070',
+          name: 'Chemistry',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Chemistry resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"></path><line x1="7" y1="16" x2="17" y2="16"></line></svg>`
+        },
+        {
+          id: 'biology',
+          code: '5090',
+          name: 'Biology',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Biology resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`
+        },
+        {
+          id: 'computer-science',
+          code: '2210',
+          name: 'Computer Science',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Computer Science resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>`
+        },
+        {
+          id: 'english',
+          code: '1123',
+          name: 'English Language',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level English Language resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`
+        },
+        {
+          id: 'economics',
+          code: '2281',
+          name: 'Economics',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Economics resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>`
+        },
+        {
+          id: 'accounting',
+          code: '7707',
+          name: 'Accounting',
+          status: 'Coming Soon',
+          description: 'Dedicated directory for O\'Level Accounting resources.',
+          icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="10" y2="14"></line><line x1="14" y1="14" x2="16" y2="14"></line><line x1="8" y1="18" x2="10" y2="18"></line><line x1="14" y1="18" x2="16" y2="18"></line></svg>`
+        }
+      ];
+
+      // Helpers to convert hex to rgba
+      function hexToRgba(hex, alpha) {
+        const cleanHex = hex.replace('#', '');
+        const r = parseInt(cleanHex.substring(0, 2), 16);
+        const g = parseInt(cleanHex.substring(2, 4), 16);
+        const b = parseInt(cleanHex.substring(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      // DOM Elements
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeDropdown = document.getElementById('themeDropdown');
+      const themeChevron = document.getElementById('themeChevron');
+      const themeSwatchesGrid = document.getElementById('themeSwatchesGrid');
+      const currentColorDot = document.getElementById('currentColorDot');
+      const currentThemeName = document.getElementById('currentThemeName');
+      const resetThemeBtn = document.getElementById('resetThemeBtn');
+      const themeContainer = document.getElementById('themeSwitcherContainer');
+
+      const subjectsGrid = document.getElementById('subjectsGrid');
+      const subjectSearch = document.getElementById('subjectSearch');
+      const noResultsMsg = document.getElementById('noResultsMsg');
+
+      const subjectModal = document.getElementById('subjectModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+      const modalIconWrap = document.getElementById('modalIconWrap');
+      const modalCode = document.getElementById('modalCode');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+
+      const STORAGE_KEY = 'olevel_archive_accent_theme';
+
+      // Apply selected color theme via CSS variables
+      function applyTheme(themeObj) {
+        const color = themeObj.hex;
+        root.style.setProperty('--accent-color', color);
+        root.style.setProperty('--accent-glow', hexToRgba(color, 0.28));
+        root.style.setProperty('--accent-soft', hexToRgba(color, 0.08));
+        root.style.setProperty('--accent-border-soft', hexToRgba(color, 0.35));
+
+        currentColorDot.style.backgroundColor = color;
+        currentThemeName.textContent = themeObj.name;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(themeObj));
+        } catch (err) {
+          // Ignore storage errors in restricted contexts
+        }
+
+        // Update active state on swatches
+        const buttons = themeSwatchesGrid.querySelectorAll('button[data-hex]');
+        buttons.forEach(btn => {
+          if (btn.dataset.hex.toLowerCase() === color.toLowerCase()) {
+            btn.classList.add('swatch-active');
+          } else {
+            btn.classList.remove('swatch-active');
+          }
+        });
+      }
+
+      // Render all 26 color swatches
+      function renderSwatches() {
+        themeSwatchesGrid.innerHTML = '';
+        THEME_COLORS.forEach(theme => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.hex = theme.hex;
+          btn.className = 'flex items-center gap-2 px-2.5 py-2 rounded-xl border border-transparent hover:border-current text-left transition-all cursor-pointer';
+          btn.innerHTML = `
+            <span class="w-4 h-4 rounded-md shrink-0 border border-white/20" style="background-color: ${theme.hex};"></span>
+            <span class="text-[10px] tracking-wider uppercase truncate">${theme.name}</span>
+          `;
+          btn.addEventListener('click', () => {
+            applyTheme(theme);
+            closeDropdown();
+          });
+          themeSwatchesGrid.appendChild(btn);
+        });
+      }
+
+      function toggleDropdown() {
+        const isOpen = themeDropdown.classList.contains('dropdown-open');
+        if (isOpen) {
+          closeDropdown();
+        } else {
+          themeDropdown.classList.remove('dropdown-closed');
+          themeDropdown.classList.add('dropdown-open');
+          themeChevron.style.transform = 'rotate(180deg)';
+          themeToggleBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      function closeDropdown() {
+        themeDropdown.classList.remove('dropdown-open');
+        themeDropdown.classList.add('dropdown-closed');
+        themeChevron.style.transform = 'rotate(0deg)';
+        themeToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      // Render subject cards
+      function renderSubjects(filterText = '') {
+        const query = filterText.trim().toLowerCase();
+        const filtered = SUBJECTS.filter(sub =>
+          sub.name.toLowerCase().includes(query) ||
+          sub.code.toLowerCase().includes(query)
+        );
+
+        subjectsGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          noResultsMsg.classList.remove('hidden');
+          return;
+        }
+        noResultsMsg.classList.add('hidden');
+
+        filtered.forEach(sub => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'subject-card rounded-2xl p-6 text-left flex flex-col justify-between min-h-[210px] cursor-pointer focus:outline-none';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <div class="card-icon-wrap w-13 h-13 p-3 rounded-xl flex items-center justify-center">
+                  ${sub.icon}
+                </div>
+                <span class="text-[10px] tracking-[0.2em] uppercase px-2.5 py-1 rounded-lg border accent-border-soft opacity-85">
+                  ${sub.code}
+                </span>
+              </div>
+              <h3 class="text-lg uppercase tracking-tight mb-2">${sub.name}</h3>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t accent-border-soft">
+              <span class="text-[10px] tracking-[0.18em] uppercase opacity-80">${sub.status}</span>
+              <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          `;
+          card.addEventListener('click', () => openModal(sub));
+          subjectsGrid.appendChild(card);
+        });
+      }
+
+      // Modal controls
+      function openModal(sub) {
+        modalIconWrap.innerHTML = sub.icon;
+        modalCode.textContent = `Syllabus Code // ${sub.code}`;
+        modalTitle.textContent = sub.name;
+        modalDesc.textContent = sub.description;
+        subjectModal.classList.remove('hidden');
+        subjectModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        subjectModal.classList.add('hidden');
+        subjectModal.classList.remove('flex');
+      }
+
+      // Event Listeners
+      themeToggleBtn.addEventListener('click', toggleDropdown);
+
+      resetThemeBtn.addEventListener('click', () => {
+        applyTheme(THEME_COLORS[0]); // Reset to Yellow (#FFD700)
+        closeDropdown();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!themeContainer.contains(e.target)) {
+          closeDropdown();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+          closeModal();
+        }
+      });
+
+      subjectSearch.addEventListener('input', (e) => {
+        renderSubjects(e.target.value);
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalConfirmBtn.addEventListener('click', closeModal);
+      subjectModal.addEventListener('click', (e) => {
+        if (e.target === subjectModal) {
+          closeModal();
+        }
+      });
+
+      // Initialize App
+      renderSwatches();
+      renderSubjects();
+
+      // Load saved theme from localStorage or default to Yellow
+      let savedTheme = THEME_COLORS[0];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.hex && parsed.name) {
+            savedTheme = parsed;
+          }
+        }
+      } catch (err) {
+        savedTheme = THEME_COLORS[0];
+      }
+      applyTheme(savedTheme);
+    })();
+  </script>
+</body>
+</html>
